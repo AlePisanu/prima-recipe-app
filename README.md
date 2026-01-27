@@ -1,4 +1,4 @@
-# Recipe Recommender App
+# Recipe Recommender App Sample
 
 A client-side React application that recommends recipes based on a two-step selection flow (area + ingredient).
 
@@ -76,6 +76,7 @@ Some representative tests are included, focusing on behavior rather than exhaust
 - No offline or mocked API mode
 - No retry strategy for failed API calls
 - Basic accessibility support (labels and simple keyboard interaction)
+- Autocomplete component can be used with tab control, but not with key up-down
 - No pagination or caching for API responses
 
 

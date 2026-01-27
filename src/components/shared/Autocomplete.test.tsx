@@ -24,3 +24,37 @@ describe("autocomplete", () => {
         expect(fn).toHaveBeenCalledWith("Chicken");
     })
 })
+
+
+vi.mock("../../../services/api", () => ({
+  api: {
+    getIngredients: vi.fn().mockResolvedValue([
+      "Chicken",
+      "Beef",
+      "Pork",
+    ]),
+  },
+}));
+
+import { waitFor } from "@testing-library/react";
+import { StepTwo } from "../../features/stepper/StepTwo";
+import { MemoryRouter } from "react-router-dom";
+
+describe("Dynamic ingredient search (integration)", () => {
+  it("shows filtered suggestions while typing", async () => {
+    
+    render(
+        <MemoryRouter>
+            <StepTwo />
+        </MemoryRouter>
+    );
+
+    const input = screen.getByLabelText(/ingredient/i);
+
+    fireEvent.change(input, { target: { value: "ch" } });
+
+    await waitFor(() => {
+      expect(screen.getByText("Chicken")).toBeInTheDocument();
+    });
+  });
+});
